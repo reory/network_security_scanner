@@ -1,0 +1,22 @@
+# --- Python Specifics ---
+venv/
+.venv/
+env/
+
+# Exclude compiled Python files
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# --- App Specifics ---
+*.log
+
+# Exclude Kivy's internal logs
+.kivy/
+
+# --- Windows Specifics ---
+Thumbs.db
+desktop.ini
+
+# --- VS Code Specifics ---
+.vscode/
