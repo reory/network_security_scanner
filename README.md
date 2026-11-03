@@ -12,15 +12,42 @@ A lightweight, cross-platform (Windows-focused) network auditing tool built with
 
 ---
 
-# 📸 Screenshot
-- UI of the Network scanner
+## 📚 Table of Contents
+
+- [Why This Project Exists](#-why-this-project-exists)
+- [Screenshot](#-screenshot)
+- [Features](#-features)
+- [Project Structure](#-project-structure)
+- [How To Run](#️-how-to-run)
+- [Installation](#installation)
+- [Challenges Faced](#-challenges-faced--lessons-learned)
+- [Roadmap Features](#️-roadmap-features)
+- [Notes](#-notes)
+
+---
+
+## 🎯 Why This Project Exists
+
+This project was created to explore low-level network discovery using `Scapy` while building a modern desktop interface with `KivyMD`. The goal was to provide a lightweight network auditing tool that can quickly identify active devices and their manufacturers on a local network.
+
+---
+
+## 📸 Screenshots
+
+- Target network range input.
+- One-click ARP network discovery.
+- Real-time device enumeration.
+- IP and MAC address identification.
+- Manufacturer detection via OUI lookups.
+- Online status visibility.
+
 ![User Interface](screenshots/scanner.png)
 
 ---
 
-# 🚀 Features
+## 🚀 Features
 
-- Real-time Network Scanning: Discover IP and MAC addresses within a specified CIDR range (e.g., /24).
+- Real-time Network Discovery: Discover IP and MAC addresses within a specified CIDR range (e.g., /24).
 
 - Manufacturer Identification: Automatically identifies device vendors (Apple, Samsung, etc.) using the MacVendors API.
 
@@ -28,11 +55,11 @@ A lightweight, cross-platform (Windows-focused) network auditing tool built with
 
 - Modern UI: Clean Material Design interface with pagination and sorting.
 
-- Production Logging: Integrated with Loguru for detailed, color-coded terminal output and persistent log files.
+- Production Logging: Integrated with Loguru for detailed, colour-coded terminal output and persistent log files.
 
 ---
 
-# 📁 Project Structure
+## 📁 Project Structure
 ```
 network_security_scanner/
 ├── venv/                   
@@ -46,7 +73,7 @@ network_security_scanner/
 
 ---
 
-# 🛠️ How to Run
+## 🛠️ How to Run
 
 Prerequisites
 Python 3.10+
@@ -61,20 +88,30 @@ Python 3.10+
 Clone the repo:
 
 ```Bash
-git clone https://github.com/yourusername/network-security-scanner.git
+git clone https://github.com/reory/network-security-scanner.git
 cd network-security-scanner
 ```
-## Create and activate virtual environment:
+
+### 📋 Requirements
+
+- Python 3.10+
+- Windows 10 / 11
+- Npcap
+- Administrator privileges
+
+### Create and activate virtual environment:
 
 ```Bash
 python -m venv venv
 .\venv\Scripts\activate
 ```
-## Install dependencies:
+
+### Install dependencies:
 
 ```Bash
 pip install -r requirements.txt
 ```
+
 ## Run the app:
 
 ```Bash
@@ -91,14 +128,19 @@ python main.py
 
 - UI Threading: Learned to use Kivy's Clock.schedule_once to safely update the UI from a background scanning thread, preventing application freezes.
 
-# 🗺️ Roadmap
-- [ ] Port Scanner: Add the ability to scan specific devices for open ports (80, 443, 22, etc.).
+---
 
-- [ ] Export Functionality: Export scan results to CSV or PDF reports.
+# 🗺️ Roadmap Features
 
-- [ ] Custom Themes: Toggle between Light and Dark mode within the UI.
-
-- [ ] Local OUI Database: Move manufacturer lookup offline for faster, air-gapped scanning.
+- [ ] Custom Light/Dark Mode toggle
+- [ ] Export scans to CSV
+- [ ] Export scans to PDF reports
+- [ ] Local OUI vendor database
+- [ ] Device history tracking
+- [ ] Port scanning module
+- [ ] Scheduled network scans
+- [ ] Hostname resolution
+- [ ] Scan comparison reports
 
 ---
 
@@ -108,6 +150,8 @@ python main.py
 - API Limits: **Important** The vendor lookup uses a free API which may rate-limit requests if scanning very large networks.
 
 - Happy coding, reach out if you want to contribute.🐍
+
+---
 
 * **Built by Roy Peters** 😁
 - Contact details

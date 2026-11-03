@@ -1,18 +1,20 @@
 import threading
-import requests
-from loguru import logger
-from scapy.all import ARP, Ether, srp, conf
-from kivy.clock import Clock
 
-from kivymd.app import MDApp
-from kivymd.uix.datatables import MDDataTable
+import requests
+from kivy.clock import Clock
 from kivy.lang import Builder
 from kivy.metrics import dp
+from kivymd.app import MDApp
+from kivymd.uix.datatables import MDDataTable
+from loguru import logger
+from requests.exceptions import RequestException
+from scapy.all import ARP, Ether, conf, srp
+from scapy.error import Scapy_Exception
 
 logger.add("scanner_debug.log", rotation="500MB")
 
 # Define the KivyUI layout
-KV = '''
+KV = """
 MDScreen:
     md_bg_color: self.theme_cls.bg_light
 
@@ -49,10 +51,13 @@ MDScreen:
 
         MDAnchorLayout:
             id: table_container
-'''
+"""
+
 
 class NetworkScannerApp(MDApp):
     def build(self):
+        """Build and configure the application user interface."""
+
         self.theme_cls.theme_style = "Light"
         self.theme_cls.primary_palette = "Cyan"
 
@@ -60,7 +65,7 @@ class NetworkScannerApp(MDApp):
 
         # Initialize the Data Table
         self.data_table = MDDataTable(
-            pos_hint={'center_x': 0.5, 'center_y': 0.5},
+            pos_hint={"center_x": 0.5, "center_y": 0.5},
             size_hint=(1, 1),
             use_pagination=True,
             column_data=[
@@ -84,27 +89,33 @@ class NetworkScannerApp(MDApp):
             if response.status_code == 200:
                 return response.text
             return "Unknown"
-        except Exception as e:
+        except (RequestException) as e:
             logger.warning(f"Failed to fetch vendor for {mac}: {e}")
             return "Unknown"
 
-     # THREADING BRIDGE
+    # THREADING BRIDGE
     def start_scan_process(self):
+        """
+        Start the scanning workflow by initialising state,
+        triggering the scan, and managing its lifecycle.
+        """
+
         target_ip = self.root.ids.target_input.text
         logger.info(f"Initiating scan on range: {target_ip}")
-        
+
         # Disable button and clear old data
         self.root.ids.scan_button.disabled = True
         self.data_table.row_data = []
-        
+
         # Launch the background thread
         threading.Thread(
-            target=self.run_network_scan, 
-            args=(target_ip,), 
-            daemon=True).start()
+            target=self.run_network_scan, args=(target_ip,), daemon=True
+        ).start()
 
     # THE BRAIN (SCAPY)
     def run_network_scan(self, ip_range):
+        """Scan the specified IP range and return discovered network devices."""
+
         try:
             # AUTO-DETECT INTERFACE: Force Scapy to use the gateway path (Wi-Fi 2)
             # This prevents the 'hanging' issue on Windows
@@ -114,12 +125,12 @@ class NetworkScannerApp(MDApp):
             # Build Packet
             arp = ARP(pdst=ip_range)
             ether = Ether(dst="ff:ff:ff:ff:ff:ff")
-            packet = ether/arp
+            packet = ether / arp
 
             # Send/Receive
             logger.info("Sending ARP Requests...")
             result = srp(packet, timeout=3, iface=conf.iface, verbose=False)[0]
-            
+
             discovered_devices = []
             for i, (sent, received) in enumerate(result, 1):
                 ip = received.psrc
@@ -128,23 +139,35 @@ class NetworkScannerApp(MDApp):
                 # Vendor look up
                 print(f"Identyfing {mac}..")
                 vendor = self.get_vendor(mac)
-                
+
                 # Format for the table
                 discovered_devices.append((str(i), ip, mac, vendor, "Online"))
-            
+
             logger.success(f"Scan Finished. Found {len(discovered_devices)} devices.")
-            
+
             # Send back to UI Thread
             Clock.schedule_once(lambda dt: self.update_results(discovered_devices))
 
-        except Exception as e:
+        except (
+            OSError, 
+            PermissionError, 
+            Scapy_Exception, 
+            IndexError, 
+            ValueError
+            ) as e:
             logger.error(f"Scan failed: {e}")
             Clock.schedule_once(lambda dt: self.update_results([]))
 
     def update_results(self, devices):
+        """
+        Update the UI table with the scanned devices
+        and re-enable the scan button.
+        """
+
         # This part updates the actual table in the UI
         self.data_table.row_data = devices
         self.root.ids.scan_button.disabled = False
+
 
 if __name__ == "__main__":
     NetworkScannerApp().run()
