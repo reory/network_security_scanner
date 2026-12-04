@@ -16,7 +16,6 @@ logger.add("scanner_debug.log", rotation="500MB")
 # Define the KivyUI layout
 KV = """
 MDScreen:
-    md_bg_color: self.theme_cls.bg_light
 
     MDBoxLayout:
         orientation: "vertical"
@@ -26,9 +25,10 @@ MDScreen:
         MDLabel:
             text: "Network Security Scanner"
             halign: "center"
-            font_style: "H4"
+            font_style: "Headline"
             adaptive_height: True
             theme_text_color: "Custom"
+            text_color: 1, 1, 1, 1
 
         MDBoxLayout:
             orientation: "horizontal"
@@ -39,22 +39,26 @@ MDScreen:
                 id: target_input
                 hint_text: "Target IP Range"
                 text: "192.168.1.0/24"
-                mode: "rectangle"
+                mode: "outlined"
                 helper_text: "Example: 192.168.1.0/24"
                 helper_text_mode: "on_focus"
 
-            MDRaisedButton:
+            MDButton:
                 id: scan_button
-                text: "START SCAN"
+                style: "filled"
                 on_release: app.start_scan_process()
                 pos_hint: {"center_y": .5}
+
+                MDButtonText:
+                    text: "START SCAN"
 
         MDAnchorLayout:
             id: table_container
 """
 
-
 class NetworkScannerApp(MDApp):
+    """Provide a graphical network scanning application."""
+
     def build(self):
         """Build and configure the application user interface."""
 
@@ -63,7 +67,7 @@ class NetworkScannerApp(MDApp):
 
         screen = Builder.load_string(KV)
 
-        # Initialize the Data Table
+        # Initialise the Data Table
         self.data_table = MDDataTable(
             pos_hint={"center_x": 0.5, "center_y": 0.5},
             size_hint=(1, 1),

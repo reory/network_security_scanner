@@ -1,4 +1,4 @@
-# Network Security Scanner 🛡️
+# 🛡️ Network Security Scanner
 
 ![Last Commit](https://img.shields.io/github/last-commit/reory/network_security_scanner?cacheSeconds=60)
 ![Repo Size](https://img.shields.io/github/repo-size/reory/network_security_scanner?cacheSeconds=60)
@@ -8,21 +8,24 @@
 ![Kivy](https://img.shields.io/badge/Kivy-3776AB?style=for-the-badge&logo=kivy&logoColor=white)
 ![Scapy](https://img.shields.io/badge/Scapy-Packet_Crafting-blueviolet?style=for-the-badge&logo=scapy&logoColor=white)
 
-A lightweight, cross-platform (Windows-focused) network auditing tool built with Python, KivyMD, and Scapy. This application performs ARP broadcasting to discover active devices on a local network and enriches the data with manufacturer information via MAC OUI lookup.
+A lightweight network discovery tool built with Python, KivyMD, and Scapy.
+
+The application performs ARP-based network scanning to identify active devices on a local network and enriches the results with manufacturer information using MAC OUI lookups.
 
 ---
 
 ## 📚 Table of Contents
 
 - [Why This Project Exists](#-why-this-project-exists)
-- [Screenshot](#-screenshot)
+- [Screenshots](#-screenshots)
 - [Features](#-features)
 - [Project Structure](#-project-structure)
-- [How To Run](#️-how-to-run)
-- [Installation](#installation)
+- [Installation](#-installation)
+- [Launch Application](#-launch-application)
 - [Challenges Faced](#-challenges-faced--lessons-learned)
-- [Roadmap Features](#️-roadmap-features)
 - [Notes](#-notes)
+- [Disclaimer](#️-disclaimer)
+- [Roadmap Features](#️-roadmap-features)
 
 ---
 
@@ -47,25 +50,25 @@ This project was created to explore low-level network discovery using `Scapy` wh
 
 ## 🚀 Features
 
-- Real-time Network Discovery: Discover IP and MAC addresses within a specified CIDR range (e.g., /24).
-
-- Manufacturer Identification: Automatically identifies device vendors (Apple, Samsung, etc.) using the MacVendors API.
-
-- Multi-threaded Execution: Scans run in a background thread to keep the UI responsive and "jank-free."
-
-- Modern UI: Clean Material Design interface with pagination and sorting.
-
-- Production Logging: Integrated with Loguru for detailed, colour-coded terminal output and persistent log files.
+- ARP-based device discovery
+- IP and MAC address identification
+- Vendor detection through MAC OUI lookups
+- Background scanning to keep the UI responsive
+- Sortable and paginated results table
+- Structured logging with Loguru
+- Windows-focused network auditing workflow
 
 ---
 
 ## 📁 Project Structure
+
 ```
 network_security_scanner/
 ├── venv/                   
 ├── main.py                 # Primary application logic and UI
 ├── screenshots             # Screenshots 
-├── requirements.txt        # Project dependencies
+├── pyproject.toml          # Project dependencies
+├── uv.lock                 # uv dependencies
 ├── .gitignore              # Files to exclude from Git
 ├── scanner_debug.log       # Auto-generated log file
 └── README.md               
@@ -73,50 +76,57 @@ network_security_scanner/
 
 ---
 
-## 🛠️ How to Run
-
-Prerequisites
-Python 3.10+
-
-- Npcap: Required for Scapy to send/receive raw packets on Windows.
-
-- Administrator Privileges: You must run your terminal/IDE as Administrator to allow Scapy to access the network interface.
-
----
-
-## Installation
-Clone the repo:
-
-```Bash
-git clone https://github.com/reory/network-security-scanner.git
-cd network-security-scanner
-```
+## 📦 Installation
 
 ### 📋 Requirements
 
+Prerequisites
 - Python 3.10+
 - Windows 10 / 11
 - Npcap
 - Administrator privileges
+- Npcap: Required for Scapy to send/receive raw packets on Windows.
 
-### Create and activate virtual environment:
+### Clone the repository
 
 ```Bash
-python -m venv venv
-.\venv\Scripts\activate
+git clone https://github.com/reory/network_security_scanner.git
+cd network-security-scanner
+```
+
+### Create a Virtual Environment
+
+```Bash
+uv venv .venv
+```
+
+### Activate the Environment
+
+```bash
+# Windows
+.venv\Scripts\activate
+
+# Linux/MacOS
+source .venv/bin/activate
 ```
 
 ### Install dependencies:
 
 ```Bash
-pip install -r requirements.txt
+uv sync
 ```
 
-## Run the app:
+---
+
+## 🚀 Launch Application
+
+Launch the scanner
 
 ```Bash
-python main.py
+uv run python main.py
 ```
+
+> **Note:** On Windows, run the terminal as Administrator to allow Scapy access to the network interface.
 
 ---
 
@@ -130,7 +140,22 @@ python main.py
 
 ---
 
-# 🗺️ Roadmap Features
+# 📝 Notes
+- Permissions: If the app hangs on "Scanning," ensure you are running as Administrator.
+
+- API Limits: **Important** The vendor lookup uses a free API which may rate-limit requests if scanning very large networks.
+
+- Happy coding, reach out if you want to contribute.🐍
+
+---
+
+## ⚠️ Disclaimer 
+
+This tool is intended for educational, testing, and network auditing purposes on networks you own or are authorised to assess. Always obtain permission before scanning devices or networks that do not belong to you.
+
+---
+
+## 🗺️ Roadmap Features
 
 - [ ] Custom Light/Dark Mode toggle
 - [ ] Export scans to CSV
@@ -144,15 +169,5 @@ python main.py
 
 ---
 
-# 📝 Notes
-- Permissions: If the app hangs on "Scanning," ensure you are running as Administrator.
-
-- API Limits: **Important** The vendor lookup uses a free API which may rate-limit requests if scanning very large networks.
-
-- Happy coding, reach out if you want to contribute.🐍
-
----
-
 * **Built by Roy Peters** 😁
-- Contact details
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/roy-p-74980b382/)
